@@ -1,0 +1,35 @@
+{
+  "title": "A third-party payment API silently changed ONE string field to null. HTTP 200 all night while our app crashed.",
+  "subreddit": "r/programming",
+  "post_age": "5h ago",
+  "author": "u/json_schema_pain",
+  "upvotes": "6.1k",
+  "comments": "740",
+  "hook": "A third-party API changed ONE string field to null and broke our entire checkout app overnight.",
+  "beats": [
+    "Here is the worst part: every single API response still returned HTTP 200 OK.",
+    "Datadog stayed 100 percent green. PagerDuty never even buzzed.",
+    "Meanwhile, our frontend was calling dot trim on a null string and showing paying users a blank white screen.",
+    "We didn't find out until an angry customer emailed a screenshot at 8 AM.",
+    "That is why we hooked up ContractWatch to every upstream API we depend on.",
+    "ContractWatch continuously snapshots real JSON payloads and diffs the exact schema.",
+    "The second a vendor flips a string to null or drops a key, you get an instant alert with the exact diff.",
+    "Catch silent API breakages before your users do. Free tier available, Pro is $15 a month."
+  ],
+  "cta_voiceover": "Catch silent JSON schema changes at contractwatch dot i a f r i dot com. Free tier plus $15 a month Pro. Link in description.",
+  "product_badge": "CONTRACTWATCH",
+  "cta_headline": "CATCH SILENT API BREAKS",
+  "cta_bullets": [
+    "Auto JSON schema drift detection",
+    "Catches null flips on HTTP 200s",
+    "Instant Slack & webhook alerts"
+  ],
+  "cta_url": "contractwatch.iafri.com",
+  "price_badge": "FREE + $15/mo PRO",
+  "cta_footer": "Free tier + $15/mo Pro — Link in description",
+  "voice": "Daniel",
+  "rate": 204,
+  "theme": "cyber_red",
+  "bg_video": "backgrounds/minecraft_parkour_vertical.mp4",
+  "bg_offset": 35.0
+}

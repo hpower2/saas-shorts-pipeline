@@ -1,0 +1,35 @@
+{
+  "title": "Pingdom showed 99.99% uptime while our upstream shipping API silently dropped 3 required JSON fields.",
+  "subreddit": "r/devops",
+  "post_age": "5h ago",
+  "author": "u/sre_oncall_again",
+  "upvotes": "4.1k",
+  "comments": "488",
+  "hook": "Why traditional uptime monitors straight-up lie to you when external APIs silently break.",
+  "beats": [
+    "Pingdom and UptimeRobot only check one dumb thing: did the endpoint return HTTP 200?",
+    "Last Tuesday, our upstream shipping API pushed a silent update that renamed two nested fields and changed an integer to a string.",
+    "Every single uptime monitor stayed bright green at 99.99 percent.",
+    "Meanwhile, our order fulfillment pipeline was throwing deserialization exceptions on every single customer checkout.",
+    "Status codes do not protect your app. JSON contracts do.",
+    "That is why we switched to ContractWatch.",
+    "ContractWatch monitors actual response schemas, gives you a clean public status page, and lets you replay failed calls in one click.",
+    "Stop trusting green 200s. Start free, or grab Pro for $15 a month."
+  ],
+  "cta_voiceover": "Monitor real JSON contracts at contractwatch dot i a f r i dot com. Free tier plus $15 a month Pro. Link in description.",
+  "product_badge": "CONTRACTWATCH",
+  "cta_headline": "BEYOND HTTP 200 MONITORING",
+  "cta_bullets": [
+    "Deep JSON contract & type checks",
+    "Public status page included",
+    "1-click request replay on breaks"
+  ],
+  "cta_url": "contractwatch.iafri.com",
+  "price_badge": "FREE + $15/mo PRO",
+  "cta_footer": "Free tier + $15/mo Pro — Link in description",
+  "voice": "Daniel",
+  "rate": 204,
+  "theme": "cyber_red",
+  "bg_video": "backgrounds/minecraft_parkour_vertical.mp4",
+  "bg_offset": 105.0
+}

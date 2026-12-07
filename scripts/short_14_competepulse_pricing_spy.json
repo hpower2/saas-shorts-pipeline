@@ -1,0 +1,35 @@
+{
+  "title": "I stopped screenshotting 10 competitor pricing pages every Friday. Automated the whole thing for $19/mo.",
+  "subreddit": "r/indiehackers",
+  "post_age": "2h ago",
+  "author": "u/solo_saas_builder",
+  "upvotes": "3.4k",
+  "comments": "275",
+  "hook": "How to spy on every competitor's pricing page and changelog on complete autopilot for $19 a month.",
+  "beats": [
+    "Every Friday afternoon I used to open ten browser tabs and manually check if our competitors changed their prices.",
+    "Half the time I forgot, and when they quietly raised prices or dropped a free tier, I missed the window completely.",
+    "So I replaced that whole Friday ritual with CompetePulse.",
+    "You paste your rivals' pricing pages, feature tables, and docs URLs into CompetePulse one single time.",
+    "It scans them continuously in the background and ignores meaningless layout noise.",
+    "The second a competitor edits a price, adds a feature, or changes copy, you get a clean visual diff in Slack or Telegram.",
+    "Zero manual tab checking, total market awareness.",
+    "Try it free today, and Starter is just $19 a month."
+  ],
+  "cta_voiceover": "Put competitor tracking on autopilot at competepulse dot i a f r i dot com. Starter is just $19 a month. Link in description.",
+  "product_badge": "COMPETEPULSE",
+  "cta_headline": "AUTOPILOT COMPETITOR INTEL",
+  "cta_bullets": [
+    "Drop rival URLs in once & forget",
+    "Clean visual diffs in Slack/Telegram",
+    "Catches price, tier & docs edits"
+  ],
+  "cta_url": "competepulse.iafri.com",
+  "price_badge": "FREE + $19/mo STARTER",
+  "cta_footer": "Free tier + $19/mo Starter — Link in description",
+  "voice": "Samantha",
+  "rate": 204,
+  "theme": "cyber_emerald",
+  "bg_video": "backgrounds/subway_surfers_vertical.mp4",
+  "bg_offset": 105.0
+}

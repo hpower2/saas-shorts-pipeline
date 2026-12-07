@@ -1,0 +1,35 @@
+{
+  "title": "Someone found our unverified /webhooks/stripe endpoint and spoofed invoice.paid to unlock $4,800 of Pro seats.",
+  "subreddit": "r/netsec",
+  "post_age": "3h ago",
+  "author": "u/appsec_nightmare",
+  "upvotes": "5.2k",
+  "comments": "604",
+  "hook": "A single fake webhook almost unlocked $4,800 worth of free Pro accounts on our SaaS last night.",
+  "beats": [
+    "Some bot scanned our API routes and found our unverified slash webhooks slash stripe endpoint.",
+    "They sent a forged curl request with a fake invoice dot paid JSON payload.",
+    "Because our quick MVP handler didn't validate the Stripe HMAC signature, our backend happily upgraded 16 accounts.",
+    "We only caught it because our Stripe revenue dashboard didn't match our database upgrades.",
+    "Never trust raw inbound webhook JSON ever again.",
+    "Put HookForge in front of your backend instead.",
+    "HookForge cryptographically verifies Stripe, GitHub, Shopify, and Polar HMAC signatures before forwarding a single byte.",
+    "Spoofed payloads get dropped at the edge. Free tier available, Pro is $19 a month."
+  ],
+  "cta_voiceover": "Block spoofed webhooks at the edge with hookforge dot i a f r i dot com. Free tier plus $19 a month Pro. Link in description.",
+  "product_badge": "HOOKFORGE",
+  "cta_headline": "BLOCK SPOOFED WEBHOOKS",
+  "cta_bullets": [
+    "Strict Stripe & Shopify HMAC check",
+    "Drops forged payloads at the edge",
+    "Live inspector + 1-click replay"
+  ],
+  "cta_url": "hookforge.iafri.com",
+  "price_badge": "FREE + $19/mo PRO",
+  "cta_footer": "Free tier + $19/mo Pro — Link in description",
+  "voice": "Samantha",
+  "rate": 204,
+  "theme": "cyber_emerald",
+  "bg_video": "backgrounds/subway_surfers_vertical.mp4",
+  "bg_offset": 70.0
+}

@@ -1,0 +1,35 @@
+{
+  "title": "We thought webhooks were just one POST route. Then Stripe and Shopify retries DDoS'd our database.",
+  "subreddit": "r/SaaS",
+  "post_age": "4h ago",
+  "author": "u/bootstrapped_cto",
+  "upvotes": "3.9k",
+  "comments": "491",
+  "hook": "Why every SaaS founder eventually regrets rolling their own webhook handler from scratch.",
+  "beats": [
+    "On day one, we laughed and said webhooks are just one tiny Express POST route.",
+    "Six months later, a five-minute database lock caused Stripe and Shopify to retry all at once.",
+    "Thousands of simultaneous retry storms DDoS'd our API and silently dropped 120 paid orders.",
+    "We had no dead-letter queue, no payload history, and zero way to replay what failed.",
+    "So we ripped out our homemade handler and routed every provider through HookForge.",
+    "HookForge verifies HMAC signatures automatically and streams every event into a live SSE inspector.",
+    "When your backend hiccups, it handles smart retries and gives you one-click Bulk Replay.",
+    "Stop babysitting broken webhook routes. Start free, or go Pro for $19 a month."
+  ],
+  "cta_voiceover": "Stop losing paid webhooks at hookforge dot i a f r i dot com. Free tier plus $19 a month Pro. Link in description.",
+  "product_badge": "HOOKFORGE",
+  "cta_headline": "BULLETPROOF SAAS WEBHOOKS",
+  "cta_bullets": [
+    "Auto HMAC signature verification",
+    "Live SSE inspector & auto retries",
+    "1-click Bulk Replay after outages"
+  ],
+  "cta_url": "hookforge.iafri.com",
+  "price_badge": "FREE + $19/mo PRO",
+  "cta_footer": "Free tier + $19/mo Pro — Link in description",
+  "voice": "Samantha",
+  "rate": 204,
+  "theme": "cyber_emerald",
+  "bg_video": "backgrounds/subway_surfers_vertical.mp4",
+  "bg_offset": 0.0
+}

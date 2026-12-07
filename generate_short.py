@@ -777,8 +777,8 @@ def render_cta_endcard_overlay(spec: dict[str, Any], theme: dict[str, Any], puls
     img = Image.new("RGBA", (WIDTH, HEIGHT), (0, 0, 0, 0))
     draw = ImageDraw.Draw(img)
 
-    # Dark backdrop veil over animated grid
-    draw.rectangle((0, 0, WIDTH, HEIGHT), fill=(6, 8, 18, 170))
+    # Dark backdrop veil (~72% opacity) over gameplay/grid so CTA pops cleanly
+    draw.rectangle((0, 0, WIDTH, HEIGHT), fill=(6, 8, 18, 184))
 
     cx0, cy0, cx1, cy1 = 72, 370, WIDTH - 72, 1390
     glow_col = theme["url_glow"]
@@ -907,10 +907,124 @@ def composite_rgba_onto_rgb(bg_rgb: np.ndarray, overlay_rgba: Image.Image) -> np
     return np.clip(out, 0, 255).astype(np.uint8)
 
 
+def read_exact(stream: Any, nbytes: int) -> bytes:
+    """Read exactly nbytes from a binary stream, handling partial pipe reads."""
+    chunks: list[bytes] = []
+    remaining = nbytes
+    while remaining > 0:
+        chunk = stream.read(remaining)
+        if not chunk:
+            break
+        chunks.append(chunk)
+        remaining -= len(chunk)
+    return b"".join(chunks)
+
+
+def resolve_bg_video_path(bg_video: str | None, script_dir: Path | None = None) -> Path | None:
+    if not bg_video:
+        return None
+    p = Path(bg_video).expanduser()
+    if p.is_absolute() and p.exists():
+        return p
+    if p.exists():
+        return p.resolve()
+    if script_dir is not None:
+        cand = (script_dir / p).resolve()
+        if cand.exists():
+            return cand
+    repo_cand = (Path(__file__).resolve().parent / p).resolve()
+    if repo_cand.exists():
+        return repo_cand
+    raise FileNotFoundError(f"Background video not found: {bg_video}")
+
+
+def detect_active_crop(bg_video_path: Path) -> str | None:
+    """Detect baked-in black pillarboxes/letterboxes via a fast 0.5s ffmpeg cropdetect pass."""
+    proc = subprocess.run(
+        [
+            "ffmpeg",
+            "-v",
+            "info",
+            "-ss",
+            "5",
+            "-i",
+            str(bg_video_path),
+            "-t",
+            "0.5",
+            "-vf",
+            "cropdetect=24:2:0",
+            "-f",
+            "null",
+            "-",
+        ],
+        capture_output=True,
+        text=True,
+    )
+    matches = re.findall(r"crop=(\d+:\d+:\d+:\d+)", proc.stderr)
+    if not matches:
+        return None
+    crop_spec = matches[-1]
+    cw, ch, cx, cy = [int(x) for x in crop_spec.split(":")]
+    # Only apply if valid non-trivial active area
+    if cw >= 240 and ch >= 360 and (cx > 4 or cy > 4):
+        log(f"Auto-detected active gameplay crop for {bg_video_path.name}: crop={crop_spec}")
+        return f"crop={crop_spec}"
+    return None
+
+
+def start_bg_video_reader(bg_video_path: Path, bg_offset: float) -> subprocess.Popen[bytes]:
+    """
+    Stream looped, 1080x1920 30fps RGB24 gameplay frames from a background MP4,
+    auto-stripping any baked-in black pillarboxes, with a subtle dark scrim + vivid saturation boost.
+    """
+    vf_parts: list[str] = []
+    active_crop = detect_active_crop(bg_video_path)
+    if active_crop:
+        vf_parts.append(active_crop)
+    vf_parts.extend(
+        [
+            f"scale={WIDTH}:{HEIGHT}:force_original_aspect_ratio=increase",
+            f"crop={WIDTH}:{HEIGHT}",
+            f"fps={FPS}",
+            "eq=brightness=-0.06:saturation=1.14",
+            "drawbox=x=0:y=0:w=iw:h=ih:color=black@0.16:t=fill",
+        ]
+    )
+    vf = ",".join(vf_parts)
+    cmd = [
+        "ffmpeg",
+        "-v",
+        "error",
+        "-stream_loop",
+        "-1",
+        "-ss",
+        f"{max(0.0, bg_offset):.3f}",
+        "-i",
+        str(bg_video_path),
+        "-an",
+        "-vf",
+        vf,
+        "-f",
+        "rawvideo",
+        "-pix_fmt",
+        "rgb24",
+        "-",
+    ]
+    log(f"Starting gameplay BG reader: {bg_video_path.name} (offset={bg_offset:.1f}s)")
+    return subprocess.Popen(
+        cmd,
+        stdout=subprocess.PIPE,
+        stderr=subprocess.PIPE,
+        bufsize=WIDTH * HEIGHT * 3 * 2,
+    )
+
+
 def render_video(
     spec: dict[str, Any],
     output_path: Path,
     qa_dir: Path | None = None,
+    bg_video: Path | None = None,
+    bg_offset: float = 0.0,
 ) -> dict[str, Any]:
     t_start = time.time()
     output_path = output_path.expanduser().resolve()
@@ -930,8 +1044,13 @@ def render_video(
         audio_wav, chunks, cta_start, total_dur = build_voiceover_and_timings(spec, workdir)
         total_frames = int(math.ceil(total_dur * FPS))
 
-        # 2. Pre-render 6-second seamless procedural synthwave background loop
-        bg_loop = generate_background_loop(theme_name)
+        # 2. Prepare background: real gameplay video stream OR procedural synthwave fallback
+        bg_loop: list[np.ndarray] | None = None
+        bg_proc: subprocess.Popen[bytes] | None = None
+        if bg_video is not None:
+            bg_proc = start_bg_video_reader(bg_video, bg_offset)
+        else:
+            bg_loop = generate_background_loop(theme_name)
 
         # 3. Pre-render static/reusable overlays
         log("Pre-rendering Reddit hook card, kinetic captions, and CTA end-card...")
@@ -1004,80 +1123,103 @@ def render_video(
         )
         assert proc.stdin is not None
 
+        frame_nbytes = WIDTH * HEIGHT * 3
         chunk_cursor = 0
         reddit_show_end = 4.0
 
-        for f_idx in range(total_frames):
-            t = f_idx / FPS
-            frame = bg_loop[f_idx % BG_LOOP_FRAMES].copy()
+        try:
+            for f_idx in range(total_frames):
+                t = f_idx / FPS
+                if bg_proc is not None:
+                    assert bg_proc.stdout is not None
+                    raw = read_exact(bg_proc.stdout, frame_nbytes)
+                    if len(raw) < frame_nbytes:
+                        bg_err = bg_proc.stderr.read().decode("utf-8", errors="replace") if bg_proc.stderr else ""
+                        raise RuntimeError(
+                            f"Background video stream ended early at frame {f_idx}/{total_frames}: {bg_err}"
+                        )
+                    frame = np.frombuffer(raw, dtype=np.uint8).reshape((HEIGHT, WIDTH, 3)).copy()
+                else:
+                    assert bg_loop is not None
+                    frame = bg_loop[f_idx % BG_LOOP_FRAMES].copy()
 
-            if t < cta_start:
-                # Top-banner Reddit story card during first 4.0s
-                if t < reddit_show_end:
-                    if t < 0.30:
-                        # Smooth slide-in from top
-                        ease = 1.0 - (1.0 - t / 0.30) ** 3
-                        y_off = int((1.0 - ease) * -280)
-                        shifted = Image.new("RGBA", (WIDTH, HEIGHT), (0, 0, 0, 0))
-                        shifted.paste(reddit_card, (0, y_off))
-                        frame = composite_rgba_onto_rgb(frame, shifted)
-                    elif t > reddit_show_end - 0.35:
-                        fade = max(0.0, (reddit_show_end - t) / 0.35)
-                        faded = reddit_card.copy()
-                        r_ch, g_ch, b_ch, a_ch = faded.split()
-                        a_ch = a_ch.point(lambda p: int(p * fade))
-                        faded = Image.merge("RGBA", (r_ch, g_ch, b_ch, a_ch))
-                        frame = composite_rgba_onto_rgb(frame, faded)
-                    else:
-                        frame = composite_rgba_onto_rgb(frame, reddit_card)
+                if t < cta_start:
+                    # Top-banner Reddit story card during first 4.0s
+                    if t < reddit_show_end:
+                        if t < 0.30:
+                            # Smooth slide-in from top
+                            ease = 1.0 - (1.0 - t / 0.30) ** 3
+                            y_off = int((1.0 - ease) * -280)
+                            shifted = Image.new("RGBA", (WIDTH, HEIGHT), (0, 0, 0, 0))
+                            shifted.paste(reddit_card, (0, y_off))
+                            frame = composite_rgba_onto_rgb(frame, shifted)
+                        elif t > reddit_show_end - 0.35:
+                            fade = max(0.0, (reddit_show_end - t) / 0.35)
+                            faded = reddit_card.copy()
+                            r_ch, g_ch, b_ch, a_ch = faded.split()
+                            a_ch = a_ch.point(lambda p: int(p * fade))
+                            faded = Image.merge("RGBA", (r_ch, g_ch, b_ch, a_ch))
+                            frame = composite_rgba_onto_rgb(frame, faded)
+                        else:
+                            frame = composite_rgba_onto_rgb(frame, reddit_card)
 
-                # Advance caption cursor
-                while chunk_cursor < len(chunks) and t >= chunks[chunk_cursor].end:
-                    chunk_cursor += 1
-                if chunk_cursor < len(chunks) and chunks[chunk_cursor].start <= t < chunks[chunk_cursor].end:
-                    ch = chunks[chunk_cursor]
-                    # Determine active word index
-                    active_w = 0
-                    for wi, (ws, we) in enumerate(ch.word_times):
-                        if ws <= t <= we:
-                            active_w = wi
-                            break
-                        if t > we:
-                            active_w = wi
-                    # Kinetic pop-in over first 3 frames
-                    age_frames = int((t - ch.start) * FPS)
-                    pop_step = min(3, max(0, age_frames))
-                    scale = 1.0 + (3 - pop_step) * 0.04
-                    key = (chunk_cursor, active_w, pop_step)
-                    if key not in caption_cache:
-                        caption_cache[key] = render_caption_overlay(ch, active_w, theme, scale=scale)
-                    frame = composite_rgba_onto_rgb(frame, caption_cache[key])
+                    # Advance caption cursor
+                    while chunk_cursor < len(chunks) and t >= chunks[chunk_cursor].end:
+                        chunk_cursor += 1
+                    if chunk_cursor < len(chunks) and chunks[chunk_cursor].start <= t < chunks[chunk_cursor].end:
+                        ch = chunks[chunk_cursor]
+                        # Determine active word index
+                        active_w = 0
+                        for wi, (ws, we) in enumerate(ch.word_times):
+                            if ws <= t <= we:
+                                active_w = wi
+                                break
+                            if t > we:
+                                active_w = wi
+                        # Kinetic pop-in over first 3 frames
+                        age_frames = int((t - ch.start) * FPS)
+                        pop_step = min(3, max(0, age_frames))
+                        scale = 1.0 + (3 - pop_step) * 0.04
+                        key = (chunk_cursor, active_w, pop_step)
+                        if key not in caption_cache:
+                            caption_cache[key] = render_caption_overlay(ch, active_w, theme, scale=scale)
+                        frame = composite_rgba_onto_rgb(frame, caption_cache[key])
 
-                # Subtle neon progress bar at y=1560 (above YT Shorts bottom overlay)
-                prog = min(1.0, max(0.0, t / max(0.1, cta_start)))
-                bar_x0, bar_x1, bar_y0, bar_y1 = 110, WIDTH - 110, 1558, 1568
-                frame[bar_y0:bar_y1, bar_x0:bar_x1] = (35, 42, 62)
-                fill_x1 = bar_x0 + int((bar_x1 - bar_x0) * prog)
-                if fill_x1 > bar_x0:
-                    frame[bar_y0:bar_y1, bar_x0:fill_x1] = theme["accent_primary"]
-            else:
-                # 6-second CTA end-card
-                cta_age = t - cta_start
-                pulse_idx = int((cta_age * FPS) // 2) % len(cta_phases)
-                frame = composite_rgba_onto_rgb(frame, cta_phases[pulse_idx])
+                    # Subtle neon progress bar at y=1560 (above YT Shorts bottom overlay)
+                    prog = min(1.0, max(0.0, t / max(0.1, cta_start)))
+                    bar_x0, bar_x1, bar_y0, bar_y1 = 110, WIDTH - 110, 1558, 1568
+                    frame[bar_y0:bar_y1, bar_x0:bar_x1] = (35, 42, 62)
+                    fill_x1 = bar_x0 + int((bar_x1 - bar_x0) * prog)
+                    if fill_x1 > bar_x0:
+                        frame[bar_y0:bar_y1, bar_x0:fill_x1] = theme["accent_primary"]
+                else:
+                    # 6-second CTA end-card
+                    cta_age = t - cta_start
+                    pulse_idx = int((cta_age * FPS) // 2) % len(cta_phases)
+                    frame = composite_rgba_onto_rgb(frame, cta_phases[pulse_idx])
 
-            if qa_dir is not None and f_idx in qa_targets:
-                tag = qa_targets[f_idx]
-                qa_path = qa_dir / f"{stem}_{tag}.png"
-                Image.fromarray(frame, mode="RGB").save(qa_path)
-                log(f"Saved QA keyframe: {qa_path} (t={t:.2f}s)")
+                if qa_dir is not None and f_idx in qa_targets:
+                    tag = qa_targets[f_idx]
+                    qa_path = qa_dir / f"{stem}_{tag}.png"
+                    Image.fromarray(frame, mode="RGB").save(qa_path)
+                    log(f"Saved QA keyframe: {qa_path} (t={t:.2f}s)")
 
-            proc.stdin.write(frame.tobytes())
+                proc.stdin.write(frame.tobytes())
 
-            if (f_idx + 1) % 300 == 0 or f_idx + 1 == total_frames:
-                elapsed = time.time() - t_start
-                pct = 100.0 * (f_idx + 1) / total_frames
-                log(f"Encoded {f_idx + 1}/{total_frames} frames ({pct:.1f}%) | elapsed={elapsed:.1f}s")
+                if (f_idx + 1) % 300 == 0 or f_idx + 1 == total_frames:
+                    elapsed = time.time() - t_start
+                    pct = 100.0 * (f_idx + 1) / total_frames
+                    log(f"Encoded {f_idx + 1}/{total_frames} frames ({pct:.1f}%) | elapsed={elapsed:.1f}s")
+        finally:
+            if bg_proc is not None:
+                if bg_proc.stdout:
+                    bg_proc.stdout.close()
+                bg_proc.terminate()
+                try:
+                    bg_proc.wait(timeout=5)
+                except subprocess.TimeoutExpired:
+                    bg_proc.kill()
+                    bg_proc.wait()
 
         proc.stdin.close()
         stderr_out = proc.stderr.read().decode("utf-8", errors="replace") if proc.stderr else ""
@@ -1097,6 +1239,13 @@ def main() -> None:
     parser.add_argument("--script", required=True, help="Path to JSON script file")
     parser.add_argument("--output", required=True, help="Output MP4 file path")
     parser.add_argument("--qa-dir", default=None, help="Optional directory to save QA keyframe PNGs")
+    parser.add_argument("--bg-video", default=None, help="Optional background gameplay MP4 (overrides JSON bg_video)")
+    parser.add_argument(
+        "--bg-offset",
+        type=float,
+        default=None,
+        help="Start offset in seconds into background video (overrides JSON bg_offset, default 0.0)",
+    )
     args = parser.parse_args()
 
     script_path = Path(args.script).expanduser().resolve()
@@ -1104,8 +1253,17 @@ def main() -> None:
     with open(script_path, "r", encoding="utf-8") as f:
         spec = json.load(f)
 
+    raw_bg = args.bg_video if args.bg_video is not None else spec.get("bg_video")
+    bg_video = resolve_bg_video_path(raw_bg, script_dir=script_path.parent)
+    if args.bg_offset is not None:
+        bg_offset = float(args.bg_offset)
+    elif "bg_offset" in spec and spec["bg_offset"] is not None:
+        bg_offset = float(spec["bg_offset"])
+    else:
+        bg_offset = 0.0
+
     qa_dir = Path(args.qa_dir) if args.qa_dir else None
-    render_video(spec, Path(args.output), qa_dir=qa_dir)
+    render_video(spec, Path(args.output), qa_dir=qa_dir, bg_video=bg_video, bg_offset=bg_offset)
 
 
 if __name__ == "__main__":

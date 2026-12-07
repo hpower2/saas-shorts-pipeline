@@ -1,0 +1,35 @@
+{
+  "title": "PSA: Half of your production OpenAI bill is literally paying for the exact same prompt over and over.",
+  "subreddit": "r/LocalLLaMA",
+  "post_age": "6h ago",
+  "author": "u/token_pincher",
+  "upvotes": "4.7k",
+  "comments": "412",
+  "hook": "Stop paying OpenAI twice for the exact same prompt every single day in production.",
+  "beats": [
+    "I audited our LLM request logs last week and my jaw hit the floor.",
+    "Over 48 percent of our production traffic was repeated classification and JSON extraction prompts.",
+    "Same support ticket categories, same invoice headers, same moderation checks — billed fresh every single time.",
+    "You don't need a massive Redis cluster or a complex vector database to fix this.",
+    "AgentShield Proxy ships with a built-in SQLite response cache right out of the box.",
+    "Swap one line in your OpenAI base URL, and identical prompts return in 3 milliseconds for zero dollars.",
+    "Your app gets 100x faster, and your monthly token bill gets chopped nearly in half overnight.",
+    "It is open source with a free tier, and Pro is only $15 a month."
+  ],
+  "cta_voiceover": "Cut repeat OpenAI costs to zero at agentshield dot i a f r i dot com. Free tier plus $15 a month Pro. Link in description.",
+  "product_badge": "AGENTSHIELD PROXY",
+  "cta_headline": "3MS CACHED LLM RESPONSES",
+  "cta_bullets": [
+    "Built-in SQLite prompt cache",
+    "3ms latency & $0.00 repeat cost",
+    "1-line OpenAI baseURL drop-in"
+  ],
+  "cta_url": "agentshield.iafri.com",
+  "price_badge": "FREE + $15/mo PRO",
+  "cta_footer": "Free tier + Open Source — Link in description",
+  "voice": "Daniel",
+  "rate": 204,
+  "theme": "cyber_red",
+  "bg_video": "backgrounds/minecraft_parkour_vertical.mp4",
+  "bg_offset": 70.0
+}

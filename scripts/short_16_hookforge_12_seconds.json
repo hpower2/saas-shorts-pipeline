@@ -1,0 +1,35 @@
+{
+  "title": "How we debugged a broken production Stripe webhook in 12 seconds flat without grepping a single server log.",
+  "subreddit": "r/webdev",
+  "post_age": "4h ago",
+  "author": "u/fullstack_speedrun",
+  "upvotes": "3.6k",
+  "comments": "344",
+  "hook": "How we debugged a broken production Stripe webhook in 12 seconds flat without touching a single server log.",
+  "beats": [
+    "Usually, a broken payment webhook at midnight means SSH-ing into prod and tailing endless grep logs.",
+    "You spend forty minutes guessing what headers Stripe sent and trying to recreate the payload locally.",
+    "Not anymore. Now we open HookForge's three-pane live SSE inspector.",
+    "The second a webhook hits, you see every raw header, the exact HMAC verification status, and a clean JSON body diff.",
+    "In five seconds we spotted a missing customer metadata field.",
+    "We hit Copy-as-cURL to reproduce it locally, pushed the one-line fix, and clicked Replay.",
+    "Twelve seconds from alert to resolved, zero guesswork.",
+    "Debug webhooks at lightspeed. Free tier available, Pro is $19 a month."
+  ],
+  "cta_voiceover": "Inspect and replay live webhooks at hookforge dot i a f r i dot com. Free tier plus $19 a month Pro. Link in description.",
+  "product_badge": "HOOKFORGE",
+  "cta_headline": "DEBUG WEBHOOKS IN 12 SECONDS",
+  "cta_bullets": [
+    "3-pane live SSE webhook inspector",
+    "Headers, HMAC check & body diff",
+    "1-click Copy-as-cURL & Replay"
+  ],
+  "cta_url": "hookforge.iafri.com",
+  "price_badge": "FREE + $19/mo PRO",
+  "cta_footer": "Free tier + $19/mo Pro — Link in description",
+  "voice": "Samantha",
+  "rate": 204,
+  "theme": "cyber_emerald",
+  "bg_video": "backgrounds/subway_surfers_vertical.mp4",
+  "bg_offset": 140.0
+}

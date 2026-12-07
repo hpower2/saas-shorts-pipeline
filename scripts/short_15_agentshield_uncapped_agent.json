@@ -1,0 +1,35 @@
+{
+  "title": "PSA: Handing an autonomous coding agent a raw uncapped OpenAI key is like giving a toddler a black Amex.",
+  "subreddit": "r/artificial",
+  "post_age": "1h ago",
+  "author": "u/agent_ops_daily",
+  "upvotes": "6.8k",
+  "comments": "920",
+  "hook": "Never, ever give an autonomous AI coding agent a raw, uncapped OpenAI API key.",
+  "beats": [
+    "Giving an autonomous agent direct billing access is literally like handing a toddler a black Amex card.",
+    "All it takes is one broken unit test and a stubborn retry prompt.",
+    "The agent will happily burn through $500 of frontier tokens arguing with its own compiler errors at 3 AM.",
+    "Provider spend limits take hours to kick in, which is way too late when an agent runs in a tight loop.",
+    "Instead, wrap every agent in AgentShield Proxy with a single line of code.",
+    "You get hard per-key dollar caps, an automatic loop circuit-breaker, and live spend telemetry.",
+    "If an agent goes rogue, AgentShield kills the request before your wallet even feels it.",
+    "Open source with a free tier, and Pro is only $15 a month."
+  ],
+  "cta_voiceover": "Sandbox your AI agents in one line at agentshield dot i a f r i dot com. Free tier plus $15 a month Pro. Link in description.",
+  "product_badge": "AGENTSHIELD PROXY",
+  "cta_headline": "GUARDRAILS FOR AI AGENTS",
+  "cta_bullets": [
+    "Hard dollar caps per agent key",
+    "Automatic loop circuit-breaker",
+    "1-line OpenAI & Anthropic wrapper"
+  ],
+  "cta_url": "agentshield.iafri.com",
+  "price_badge": "FREE + $15/mo PRO",
+  "cta_footer": "Free tier + Open Source — Link in description",
+  "voice": "Daniel",
+  "rate": 204,
+  "theme": "cyber_red",
+  "bg_video": "backgrounds/minecraft_parkour_vertical.mp4",
+  "bg_offset": 140.0
+}

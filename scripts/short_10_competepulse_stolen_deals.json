@@ -1,0 +1,35 @@
+{
+  "title": "Our competitor secretly launched SSO on their pricing page 2 months ago and stole 3 enterprise deals from us.",
+  "subreddit": "r/startups",
+  "post_age": "3h ago",
+  "author": "u/b2b_founder_log",
+  "upvotes": "2.9k",
+  "comments": "318",
+  "hook": "My competitor secretly added ONE feature and stole three enterprise renewals from us in a single week.",
+  "beats": [
+    "Three big accounts churned back to back, and all three gave the exact same excuse.",
+    "They said our rival finally added SAML SSO at half our enterprise tier price.",
+    "We checked their pricing page and realized they had quietly launched it two whole months ago.",
+    "Nobody on our team noticed because we only checked competitor sites once a quarter.",
+    "Now we let CompetePulse watch every rival pricing page, changelog, and docs site 24/7.",
+    "The moment a competitor changes a price, adds a feature, or tweaks a tier, CompetePulse pings Slack.",
+    "You get a clean side-by-side diff so your sales team can counter-position the very same day.",
+    "Never get blindsided again. Starter is just $19 a month."
+  ],
+  "cta_voiceover": "Track every rival pricing and changelog update at competepulse dot i a f r i dot com. Starter is $19 a month. Link in description.",
+  "product_badge": "COMPETEPULSE",
+  "cta_headline": "TRACK RIVAL PRICING 24/7",
+  "cta_bullets": [
+    "Watches pricing & changelogs live",
+    "Instant Slack diffs on every change",
+    "Never lose a renewal blind again"
+  ],
+  "cta_url": "competepulse.iafri.com",
+  "price_badge": "FREE + $19/mo STARTER",
+  "cta_footer": "Free tier + $19/mo Starter — Link in description",
+  "voice": "Samantha",
+  "rate": 204,
+  "theme": "cyber_emerald",
+  "bg_video": "backgrounds/subway_surfers_vertical.mp4",
+  "bg_offset": 35.0
+}

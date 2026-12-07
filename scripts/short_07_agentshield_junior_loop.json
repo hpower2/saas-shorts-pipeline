@@ -1,0 +1,35 @@
+{
+  "title": "My junior dev pushed an infinite OpenAI tool-call loop before lunch and cost us $2,100 in 90 minutes.",
+  "subreddit": "r/ExperiencedDevs",
+  "post_age": "2h ago",
+  "author": "u/staff_eng_ptsd",
+  "upvotes": "5.4k",
+  "comments": "812",
+  "hook": "My junior dev pushed an infinite OpenAI loop right before lunch, and it burned $2,100 in 90 minutes flat.",
+  "beats": [
+    "He shipped a recursive tool-call bug to staging using our shared Tier-4 OpenAI key.",
+    "Every time the model got an empty search result, it called the exact same tool again at full speed.",
+    "By the time we walked back from tacos, our entire monthly API quota was completely vaporized.",
+    "OpenAI's billing dashboard was two hours behind, so nobody got a single warning.",
+    "That afternoon we put AgentShield Proxy in front of every staging and production key.",
+    "It is a one-line base URL swap that enforces a hard $20 per hour kill-switch.",
+    "If any agent loops or spikes spend, AgentShield cuts the circuit in under 200 milliseconds.",
+    "It is open source with a free tier, and Pro is just $15 a month."
+  ],
+  "cta_voiceover": "Cap every AI key in one line at agentshield dot i a f r i dot com. Free tier plus $15 a month Pro. Link in description.",
+  "product_badge": "AGENTSHIELD PROXY",
+  "cta_headline": "HARD $20/HR AI KILL-SWITCH",
+  "cta_bullets": [
+    "1-line baseURL swap for OpenAI",
+    "Stops infinite tool loops in 200ms",
+    "Hard hourly & daily dollar caps"
+  ],
+  "cta_url": "agentshield.iafri.com",
+  "price_badge": "FREE + $15/mo PRO",
+  "cta_footer": "Free tier + Open Source — Link in description",
+  "voice": "Daniel",
+  "rate": 204,
+  "theme": "cyber_red",
+  "bg_video": "backgrounds/minecraft_parkour_vertical.mp4",
+  "bg_offset": 0.0
+}
