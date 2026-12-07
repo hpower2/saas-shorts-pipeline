@@ -1,0 +1,33 @@
+{
+  "title": "Friday at 5:12 PM, a third-party API returned HTTP 200 and still crashed our entire checkout for 4 hours.",
+  "subreddit": "r/webdev",
+  "post_age": "1h ago",
+  "author": "u/friday_deploy_ops",
+  "upvotes": "5.4k",
+  "comments": "741",
+  "hook": "Friday at 5:12 PM, a third-party API silently renamed user_id to userId while still returning HTTP 200.",
+  "beats": [
+    "Every single uptime monitor stayed bright green.",
+    "Meanwhile, our entire checkout crashed for four straight hours because our parser expected snake case.",
+    "Nobody knew until an angry customer tweeted a screenshot at 9 PM.",
+    "Uptime checks only tell you if a server is alive, not if the JSON contract broke.",
+    "So we switched to ContractWatch.",
+    "It automatically infers your API's JSON schema and catches silent field renames or type changes in seconds.",
+    "The instant a response drifts, it pings your Slack or Telegram before a single customer notices.",
+    "There is a free tier to start, and Pro is only $15 a month."
+  ],
+  "cta_voiceover": "Catch silent API breaking changes at contractwatch dot i a f r i dot com. Free tier available. Link in bio.",
+  "product_badge": "CONTRACTWATCH",
+  "cta_headline": "CATCH SILENT API BREAKAGES",
+  "cta_bullets": [
+    "Auto-inferred JSON schema checks",
+    "Detects field & type drift in seconds",
+    "Instant Slack & Telegram alerts"
+  ],
+  "cta_url": "contractwatch.iafri.com",
+  "price_badge": "FREE + $15/mo PRO",
+  "cta_footer": "Free tier + $15/mo Pro — Link in bio / description",
+  "voice": "Samantha",
+  "rate": 202,
+  "theme": "cyber_emerald"
+}

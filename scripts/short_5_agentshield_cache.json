@@ -1,0 +1,33 @@
+{
+  "title": "Audited our OpenAI logs and found 42% of our API calls were identical repeated prompts. Cut our bill 62% overnight.",
+  "subreddit": "r/LocalLLaMA",
+  "post_age": "5h ago",
+  "author": "u/token_optimizer",
+  "upvotes": "4.9k",
+  "comments": "603",
+  "hook": "We audited our SaaS OpenAI logs and realized 42 percent of our LLM API calls were literally identical repeated prompts.",
+  "beats": [
+    "We were paying full token price over and over for the exact same classifications and summaries.",
+    "Rewriting our whole caching layer would have taken a week of engineering time.",
+    "Instead, we swapped ONE line — just our baseURL — to AgentShield Proxy.",
+    "Its built-in SQLite response cache serves repeated prompts in milliseconds for zero dollars.",
+    "Plus, you get hard dollar kill-switches so a buggy agent loop can never drain your credit card.",
+    "Zero code rewrite, zero SDK lock-in.",
+    "Our monthly LLM bill dropped 62 percent overnight.",
+    "It is open source with a free tier, and Pro is just $15 a month."
+  ],
+  "cta_voiceover": "Slash your LLM bill in one line at agentshield dot i a f r i dot com. Free and open source. Link in bio.",
+  "product_badge": "AGENTSHIELD PROXY",
+  "cta_headline": "CUT LLM BILLS 62% IN 1 LINE",
+  "cta_bullets": [
+    "1-line baseURL drop-in swap",
+    "SQLite cache kills repeat token costs",
+    "Hard $ kill-switch stops runaway loops"
+  ],
+  "cta_url": "agentshield.iafri.com",
+  "price_badge": "FREE + $15/mo PRO",
+  "cta_footer": "Free + Open Source + $15/mo Pro — Link in bio",
+  "voice": "Daniel",
+  "rate": 204,
+  "theme": "cyber_emerald"
+}

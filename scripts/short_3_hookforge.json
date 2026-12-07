@@ -1,0 +1,33 @@
+{
+  "title": "Our Stripe webhook timed out for 19 minutes during a deploy. 47 paying customers got charged for nothing.",
+  "subreddit": "r/SaaS",
+  "post_age": "4h ago",
+  "author": "u/webhook_survivor",
+  "upvotes": "3.8k",
+  "comments": "529",
+  "hook": "Our Stripe webhook timed out for 19 minutes during a deploy, and 47 paying customers got charged without getting unlocked.",
+  "beats": [
+    "Support blew up in ten minutes flat with angry refund tickets.",
+    "Worse, we had zero dead-letter queue, so we couldn't even inspect or replay the failed payloads.",
+    "We spent four hours manually cross-checking Stripe logs against Postgres by hand.",
+    "Never again. Now every inbound webhook hits HookForge first.",
+    "You get a live webhook inspector with automatic HMAC signature verification for Stripe, GitHub, Shopify, and Polar.",
+    "If your server blinks during a deploy, HookForge retries automatically and gives you one-click Bulk Replay.",
+    "Zero lost payments, zero manual SQL surgery.",
+    "There is a free tier to start, and Pro is just $19 a month."
+  ],
+  "cta_voiceover": "Never drop a payment webhook again at hookforge dot i a f r i dot com. Free tier available. Link in bio.",
+  "product_badge": "HOOKFORGE",
+  "cta_headline": "NEVER DROP A WEBHOOK AGAIN",
+  "cta_bullets": [
+    "Live inspector + HMAC verification",
+    "Auto retries & dead-letter queue",
+    "1-click Bulk Replay after outages"
+  ],
+  "cta_url": "hookforge.iafri.com",
+  "price_badge": "FREE + $19/mo PRO",
+  "cta_footer": "Free tier + $19/mo Pro — Link in bio / description",
+  "voice": "Daniel",
+  "rate": 204,
+  "theme": "cyber_red"
+}
