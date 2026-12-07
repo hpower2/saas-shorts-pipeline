@@ -1,0 +1,33 @@
+{
+  "title": "I went to sleep with my AI agent running. Woke up to a $1,420 OpenAI bill.",
+  "subreddit": "r/programming",
+  "post_age": "3h ago",
+  "author": "u/sleepdeprived_dev",
+  "upvotes": "4.2k",
+  "comments": "618",
+  "hook": "I went to sleep with my AI agent running. Woke up to a $1,420 OpenAI bill from ONE infinite retry loop.",
+  "beats": [
+    "My agent hit a malformed JSON error at 2:14 AM.",
+    "Instead of stopping, it kept retrying GPT-4o every 400 milliseconds for six straight hours.",
+    "By sunrise, my credit card was smoked, and OpenAI's billing alert didn't even fire until noon.",
+    "Never again. Now I route every LLM call through AgentShield Proxy.",
+    "It is a one-line baseURL swap in your OpenAI or Anthropic SDK.",
+    "You set a hard dollar kill-switch per hour or per day, and it blocks runaway loops in 200 milliseconds.",
+    "Plus, its built-in SQLite semantic cache cuts repeat token costs by 40 percent automatically.",
+    "There is a free tier, it is open source, and Pro is only $15 a month."
+  ],
+  "cta_voiceover": "Protect your API keys today at agentshield dot i a f r i dot com. Free tier and open source. Link in bio.",
+  "product_badge": "AGENTSHIELD PROXY",
+  "cta_headline": "KILL RUNAWAY AI BILLS",
+  "cta_bullets": [
+    "1-line baseURL drop-in proxy",
+    "Hard $ kill-switch in 200ms",
+    "SQLite cache saves 40% tokens"
+  ],
+  "cta_url": "agentshield.iafri.com",
+  "price_badge": "FREE + $15/mo PRO",
+  "cta_footer": "Free tier + Open Source — Link in bio / description",
+  "voice": "Daniel",
+  "rate": 204,
+  "theme": "cyber_red"
+}

@@ -1,0 +1,33 @@
+{
+  "title": "Our biggest competitor quietly raised prices 40% and dropped their free tier... and we missed it for 3 months.",
+  "subreddit": "r/SaaS",
+  "post_age": "2h ago",
+  "author": "u/b2b_founder_ops",
+  "upvotes": "3.1k",
+  "comments": "412",
+  "hook": "Our biggest competitor quietly raised prices 40 percent and dropped their free tier, and we didn't find out for 3 months.",
+  "beats": [
+    "Their users were furious on Reddit, literally begging for an alternative.",
+    "We could have captured hundreds of migrating teams overnight, if anyone had noticed.",
+    "Nobody on our team checks competitor pricing pages or changelogs every morning.",
+    "So we built CompetePulse to watch every rival 24/7 automatically.",
+    "Drop in your competitors' pricing, docs, and changelog URLs once.",
+    "The minute they hike prices, kill a free plan, or ship a new feature, you get a clean visual diff straight in Slack or Telegram.",
+    "You react in minutes, not next quarter.",
+    "It has a free tier to start, and Starter is just $19 a month."
+  ],
+  "cta_voiceover": "Track every competitor move at competepulse dot i a f r i dot com. Free tier and open source. Link in bio.",
+  "product_badge": "COMPETEPULSE",
+  "cta_headline": "NEVER MISS A PRICE HIKE",
+  "cta_bullets": [
+    "Automated pricing & changelog diffs",
+    "Instant Slack & Telegram alerts",
+    "Catch rival churn in real time"
+  ],
+  "cta_url": "competepulse.iafri.com",
+  "price_badge": "FREE + $19/mo STARTER",
+  "cta_footer": "Free tier + Open Source — Link in bio / description",
+  "voice": "Samantha",
+  "rate": 202,
+  "theme": "cyber_emerald"
+}
